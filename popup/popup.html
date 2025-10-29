@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ViewerValue</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading" class="screen active">
+    <div class="logo">ViewerValue</div>
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Welcome Screen (First Time) -->
+  <div id="welcome" class="screen">
+    <div class="header">
+      <h1 class="logo">ViewerValue</h1>
+      <p class="tagline">The Browser That Pays You Back</p>
+    </div>
+    
+    <div class="content">
+      <h2>Welcome!</h2>
+      <p>Start earning VVT tokens while browsing your favorite sites.</p>
+      
+      <div class="features-mini">
+        <div class="feature-mini">
+          <span class="icon">💰</span>
+          <span>Earn 1 VVT/min</span>
+        </div>
+        <div class="feature-mini">
+          <span class="icon">🔒</span>
+          <span>Built-in Wallet</span>
+        </div>
+        <div class="feature-mini">
+          <span class="icon">📈</span>
+          <span>Stake for 18% APY</span>
+        </div>
+      </div>
+      
+      <button id="createWalletBtn" class="btn btn-primary">Create Wallet</button>
+      <button id="importWalletBtn" class="btn btn-secondary">Import Wallet</button>
+    </div>
+  </div>
+
+  <!-- Create Wallet Screen -->
+  <div id="createWallet" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Create Wallet</h2>
+    </div>
+    
+    <div class="content">
+      <p class="warning">⚠️ Save your recovery phrase in a safe place. You'll need it to recover your wallet.</p>
+      
+      <div class="seed-phrase" id="seedPhrase">
+        <!-- Generated seed phrase will go here -->
+      </div>
+      
+      <label>
+        <input type="checkbox" id="savedSeedCheckbox">
+        I have saved my recovery phrase
+      </label>
+      
+      <label>Password</label>
+      <input type="password" id="newPassword" placeholder="Enter password">
+      
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Confirm password">
+      
+      <button id="confirmCreateBtn" class="btn btn-primary" disabled>Create Wallet</button>
+    </div>
+  </div>
+
+  <!-- Import Wallet Screen -->
+  <div id="importWallet" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Import Wallet</h2>
+    </div>
+    
+    <div class="content">
+      <label>Recovery Phrase</label>
+      <textarea id="importSeedPhrase" placeholder="Enter your 12-word recovery phrase" rows="3"></textarea>
+      
+      <label>Password</label>
+      <input type="password" id="importPassword" placeholder="Enter password">
+      
+      <button id="confirmImportBtn" class="btn btn-primary">Import Wallet</button>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboard" class="screen">
+    <div class="header-dashboard">
+      <div class="logo-small">ViewerValue</div>
+      <button id="settingsBtn" class="btn-icon">⚙️</button>
+    </div>
+    
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <div class="balance-label">Total Balance</div>
+      <div class="balance-amount" id="totalBalance">0 VVT</div>
+      <div class="balance-usd" id="balanceUSD">$0.00 USD</div>
+      
+      <div class="balance-actions">
+        <button id="sendBtn" class="btn-action">Send</button>
+        <button id="receiveBtn" class="btn-action">Receive</button>
+        <button id="stakeBtn" class="btn-action btn-primary-small">Stake</button>
+      </div>
+    </div>
+    
+    <!-- Earnings Card -->
+    <div class="earnings-card">
+      <div class="earnings-header">
+        <span>Today's Earnings</span>
+        <span class="earnings-amount" id="todayEarnings">0 VVT</span>
+      </div>
+      
+      <div class="earnings-stats">
+        <div class="stat">
+          <span class="stat-label">Total Earned</span>
+          <span class="stat-value" id="totalEarned">0 VVT</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time Tracked</span>
+          <span class="stat-value" id="totalMinutes">0 min</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Current Activity -->
+    <div class="activity-card" id="activityCard">
+      <div class="activity-header">
+        <span class="activity-status">●</span>
+        <span id="activityPlatform">Not tracking</span>
+      </div>
+      <div class="activity-time" id="activityTime">--:--</div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <button id="aiBtn" class="quick-action">
+        <span class="icon">🧠</span>
+        <span>AI Assistant</span>
+      </button>
+      <button id="historyBtn" class="quick-action">
+        <span class="icon">📊</span>
+        <span>History</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Send Screen -->
+  <div id="send" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Send VVT</h2>
+    </div>
+    
+    <div class="content">
+      <label>Recipient Address</label>
+      <input type="text" id="sendAddress" placeholder="0x...">
+      
+      <label>Amount</label>
+      <input type="number" id="sendAmount" placeholder="0.00" step="0.01">
+      <div class="input-hint">Available: <span id="availableBalance">0</span> VVT</div>
+      
+      <label>Password</label>
+      <input type="password" id="sendPassword" placeholder="Enter password">
+      
+      <button id="confirmSendBtn" class="btn btn-primary">Send</button>
+    </div>
+  </div>
+
+  <!-- Receive Screen -->
+  <div id="receive" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Receive VVT</h2>
+    </div>
+    
+    <div class="content center">
+      <p>Your Wallet Address</p>
+      
+      <div class="address-box" id="walletAddress">
+        0x0000000000000000000000000000000000000000
+      </div>
+      
+      <button id="copyAddressBtn" class="btn btn-secondary">Copy Address</button>
+      
+      <div class="qr-code" id="qrCode">
+        <!-- QR code will be generated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Stake Screen -->
+  <div id="stake" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Stake VVT</h2>
+    </div>
+    
+    <div class="content">
+      <div class="staking-tiers">
+        <div class="tier" data-tier="bronze">
+          <div class="tier-name">Bronze</div>
+          <div class="tier-apy">8.5% APY</div>
+          <div class="tier-min">Min: 100 VVT</div>
+          <div class="tier-lock">30 days</div>
+        </div>
+        
+        <div class="tier" data-tier="silver">
+          <div class="tier-name">Silver</div>
+          <div class="tier-apy">10.5% APY</div>
+          <div class="tier-min">Min: 500 VVT</div>
+          <div class="tier-lock">60 days</div>
+        </div>
+        
+        <div class="tier" data-tier="gold">
+          <div class="tier-name">Gold</div>
+          <div class="tier-apy">12.5% APY</div>
+          <div class="tier-min">Min: 1,000 VVT</div>
+          <div class="tier-lock">90 days</div>
+        </div>
+        
+        <div class="tier" data-tier="platinum">
+          <div class="tier-name">Platinum</div>
+          <div class="tier-apy">15% APY</div>
+          <div class="tier-min">Min: 5,000 VVT</div>
+          <div class="tier-lock">180 days</div>
+        </div>
+        
+        <div class="tier" data-tier="diamond">
+          <div class="tier-name">Diamond</div>
+          <div class="tier-apy">18% APY</div>
+          <div class="tier-min">Min: 10,000 VVT</div>
+          <div class="tier-lock">365 days</div>
+        </div>
+      </div>
+      
+      <label>Amount to Stake</label>
+      <input type="number" id="stakeAmount" placeholder="0.00" step="0.01">
+      
+      <label>Lock Period (days)</label>
+      <select id="stakeLockPeriod">
+        <option value="30">30 days (Bronze)</option>
+        <option value="60">60 days (Silver)</option>
+        <option value="90">90 days (Gold)</option>
+        <option value="180">180 days (Platinum)</option>
+        <option value="365">365 days (Diamond)</option>
+      </select>
+      
+      <div class="stake-estimate">
+        <div>Estimated Rewards:</div>
+        <div id="stakeEstimate">0 VVT</div>
+      </div>
+      
+      <label>Password</label>
+      <input type="password" id="stakePassword" placeholder="Enter password">
+      
+      <button id="confirmStakeBtn" class="btn btn-primary">Stake Now</button>
+      
+      <button id="viewStakesBtn" class="btn btn-secondary">View My Stakes</button>
+    </div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="settings" class="screen">
+    <div class="header-small">
+      <button class="btn-back">←</button>
+      <h2>Settings</h2>
+    </div>
+    
+    <div class="content">
+      <div class="setting-group">
+        <label class="setting-label">
+          <span>Enable Tracking</span>
+          <input type="checkbox" id="trackingToggle" checked>
+        </label>
+        
+        <label class="setting-label">
+          <span>Notifications</span>
+          <input type="checkbox" id="notificationsToggle" checked>
+        </label>
+        
+        <label class="setting-label">
+          <span>Dark Mode</span>
+          <input type="checkbox" id="darkModeToggle">
+        </label>
+      </div>
+      
+      <div class="setting-group">
+        <button id="exportDataBtn" class="btn btn-secondary">Export Data</button>
+        <button id="viewSeedBtn" class="btn btn-secondary">View Recovery Phrase</button>
+      </div>
+      
+      <div class="setting-group">
+        <div class="version">Version 1.0.0</div>
+        <a href="https://viewervalue.net" target="_blank" class="link">Visit Website</a>
+        <a href="https://docs.viewervalue.net" target="_blank" class="link">Documentation</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
